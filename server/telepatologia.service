@@ -1,0 +1,29 @@
+# Instalacion (Ubuntu Server):
+#   sudo useradd --system --home /opt/telepatologia --shell /usr/sbin/nologin telepatologia
+#   sudo mkdir -p /opt/telepatologia && sudo cp -r package*.json src /opt/telepatologia/
+#   cd /opt/telepatologia && sudo npm ci --omit=dev
+#   sudo mkdir -p /opt/telepatologia/cases && sudo chown -R telepatologia: /opt/telepatologia
+#   sudo cp telepatologia.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now telepatologia
+[Unit]
+Description=Servidor WebSocket de Telepatologia
+After=network.target
+
+[Service]
+Type=simple
+User=telepatologia
+WorkingDirectory=/opt/telepatologia
+Environment=NODE_ENV=production
+Environment=PORT=8080
+Environment=HOST=0.0.0.0
+Environment=CASES_DIR=/opt/telepatologia/cases
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/telepatologia/cases
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

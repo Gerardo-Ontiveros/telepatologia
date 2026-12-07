@@ -1,0 +1,16 @@
+{
+  "name": "telepatologia-server",
+  "version": "1.0.0",
+  "description": "Servidor WebSocket para telepatologia con microscopio (Practica 3, Programacion de Smart TVs)",
+  "main": "src/server.js",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/",
+    "simulate": "node scripts/simulate.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
